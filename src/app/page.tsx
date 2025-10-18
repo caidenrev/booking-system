@@ -1,4 +1,5 @@
 import { Header } from '@/components/common/Header';
+import { Footer } from '@/components/common/Footer';
 import { FreelancerCard } from '@/components/freelancers/FreelancerCard';
 import { freelancers } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -78,9 +79,7 @@ export default function Home() {
             </div>
         </section>
       </main>
-      <footer className="py-8 text-center text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} TalentPool. Semua hak dilindungi undang-undang.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }

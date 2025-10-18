@@ -1,4 +1,5 @@
 import { Header } from '@/components/common/Header';
+import { Footer } from '@/components/common/Footer';
 import {
   Accordion,
   AccordionContent,
@@ -31,9 +32,9 @@ const faqItems = [
 
 export default function InfoPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="container mx-auto max-w-4xl p-4 md:p-8">
+      <main className="flex-grow container mx-auto max-w-4xl p-4 md:p-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight">Informasi & FAQ</h1>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -56,9 +57,7 @@ export default function InfoPage() {
           </Accordion>
         </div>
       </main>
-      <footer className="py-8 mt-12 text-center text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} TalentPool. Semua hak dilindungi undang-undang.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
