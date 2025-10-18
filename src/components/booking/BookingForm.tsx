@@ -8,7 +8,7 @@ import { format } from 'date-fns';
 import { CalendarIcon, Loader2, Sparkles } from 'lucide-react';
 
 import type { Freelancer } from '@/lib/data';
-import { cn } from '@/lib/utils';
+import { cn, formatRupiah } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -19,10 +19,10 @@ import { useToast } from '@/hooks/use-toast';
 import { getSuggestedTasks } from '@/app/actions';
 
 const bookingFormSchema = z.object({
-  service: z.string({ required_error: 'Please select a service.' }),
-  date: z.date({ required_error: 'A date is required.' }),
-  time: z.string({ required_error: 'Please select a time.' }),
-  tasks: z.string().min(10, { message: 'Please describe the tasks (min. 10 characters).' }),
+  service: z.string({ required_error: 'Silakan pilih layanan.' }),
+  date: z.date({ required_error: 'Tanggal diperlukan.' }),
+  time: z.string({ required_error: 'Silakan pilih waktu.' }),
+  tasks: z.string().min(10, { message: 'Harap jelaskan tugasnya (min. 10 karakter).' }),
 });
 
 type BookingFormValues = z.infer<typeof bookingFormSchema>;
@@ -50,14 +50,14 @@ export function BookingForm({ freelancer }: BookingFormProps) {
     if (!selectedService) {
       toast({
         variant: 'destructive',
-        title: 'No Service Selected',
-        description: 'Please select a service before suggesting tasks.',
+        title: 'Tidak Ada Layanan yang Dipilih',
+        description: 'Silakan pilih layanan sebelum menyarankan tugas.',
       });
       return;
     }
 
     setIsSuggesting(true);
-    form.setValue('tasks', 'Thinking of some great ideas for you...');
+    form.setValue('tasks', 'Memikirkan beberapa ide bagus untuk Anda...');
     const result = await getSuggestedTasks({ role: freelancer.role, service: selectedService });
     setIsSuggesting(false);
 
@@ -65,23 +65,23 @@ export function BookingForm({ freelancer }: BookingFormProps) {
       const taskList = result.tasks.map(task => `- ${task}`).join('\n');
       form.setValue('tasks', taskList, { shouldValidate: true });
       toast({
-        title: 'Tasks Suggested!',
-        description: 'We\'ve filled in some common tasks for you.',
+        title: 'Tugas Disarankan!',
+        description: 'Kami telah mengisi beberapa tugas umum untuk Anda.',
       });
     } else {
       form.setValue('tasks', '');
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: result.error || 'Could not suggest tasks.',
+        description: result.error || 'Tidak dapat menyarankan tugas.',
       });
     }
   }
 
   function onSubmit(data: BookingFormValues) {
     toast({
-      title: "Booking Confirmed!",
-      description: `You've booked ${freelancer.name} for ${data.service} on ${format(data.date, 'PPP')} at ${data.time}. An invoice will be sent to your email.`,
+      title: "Pemesanan Dikonfirmasi!",
+      description: `Anda telah memesan ${freelancer.name} untuk ${data.service} pada ${format(data.date, 'PPP')} pukul ${data.time}. Faktur akan dikirim ke email Anda.`,
       duration: 5000,
     });
     form.reset();
@@ -95,11 +95,11 @@ export function BookingForm({ freelancer }: BookingFormProps) {
           name="service"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Select a Service</FormLabel>
+              <FormLabel>Pilih Layanan</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="What service do you need?" />
+                    <SelectValue placeholder="Layanan apa yang Anda butuhkan?" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -121,7 +121,7 @@ export function BookingForm({ freelancer }: BookingFormProps) {
             name="date"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>Pick a Date</FormLabel>
+                <FormLabel>Pilih Tanggal</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
@@ -129,7 +129,7 @@ export function BookingForm({ freelancer }: BookingFormProps) {
                         variant={"outline"}
                         className={cn("w-full pl-3 text-left font-normal h-10", !field.value && "text-muted-foreground")}
                       >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                        {field.value ? format(field.value, "PPP") : <span>Pilih tanggal</span>}
                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                       </Button>
                     </FormControl>
@@ -161,7 +161,7 @@ export function BookingForm({ freelancer }: BookingFormProps) {
             name="time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Available Times</FormLabel>
+                <FormLabel>Waktu Tersedia</FormLabel>
                 <FormControl>
                     <div className="grid grid-cols-3 gap-2">
                         {availableTimes.length > 0 ? (
@@ -177,7 +177,7 @@ export function BookingForm({ freelancer }: BookingFormProps) {
                             ))
                         ) : (
                             <div className="text-sm text-muted-foreground col-span-3 pt-2">
-                                {selectedDate ? 'No availability for this date.' : 'Please select a date first.'}
+                                {selectedDate ? 'Tidak ada ketersediaan untuk tanggal ini.' : 'Silakan pilih tanggal terlebih dahulu.'}
                             </div>
                         )}
                     </div>
@@ -194,7 +194,7 @@ export function BookingForm({ freelancer }: BookingFormProps) {
           render={({ field }) => (
             <FormItem>
               <div className="flex items-center justify-between">
-                <FormLabel>Tasks & Requirements</FormLabel>
+                <FormLabel>Tugas & Persyaratan</FormLabel>
                 <Button
                   type="button"
                   variant="ghost"
@@ -208,18 +208,18 @@ export function BookingForm({ freelancer }: BookingFormProps) {
                   ) : (
                     <Sparkles className="mr-2 h-4 w-4" />
                   )}
-                  Suggest Tasks
+                  Sarankan Tugas
                 </Button>
               </div>
               <FormControl>
                 <Textarea
-                  placeholder="e.g., - Build a responsive landing page&#10;- Integrate Stripe for payments&#10;- Set up user authentication"
+                  placeholder="cth., - Bangun halaman landas yang responsif&#10;- Integrasikan Stripe untuk pembayaran&#10;- Siapkan otentikasi pengguna"
                   className="min-h-[120px]"
                   {...field}
                 />
               </FormControl>
                <FormDescription>
-                Describe the work to be done. Use our AI assistant to suggest common tasks!
+                Jelaskan pekerjaan yang harus dilakukan. Gunakan asisten AI kami untuk menyarankan tugas umum!
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -227,16 +227,16 @@ export function BookingForm({ freelancer }: BookingFormProps) {
         />
         
         <div className="rounded-lg border bg-muted p-4">
-            <h3 className="font-headline font-semibold text-foreground">Payment Information</h3>
+            <h3 className="font-headline font-semibold text-foreground">Informasi Pembayaran</h3>
             <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-                <p>Payment of <span className="font-bold text-foreground">${freelancer.rate}</span> will be processed upon booking confirmation.</p>
-                <p>This is a placeholder for the secure payment gateway integration.</p>
+                <p>Pembayaran sebesar <span className="font-bold text-foreground">{formatRupiah(freelancer.rate)}</span> akan diproses setelah konfirmasi pemesanan.</p>
+                <p>Ini adalah placeholder untuk integrasi gateway pembayaran yang aman.</p>
             </div>
         </div>
 
         <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting || !form.formState.isValid}>
           {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Confirm & Book
+          Konfirmasi & Pesan
         </Button>
       </form>
     </Form>

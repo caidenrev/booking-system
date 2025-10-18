@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatRupiah } from '@/lib/utils';
 
 interface FreelancerCardProps {
   freelancer: Freelancer;
@@ -30,16 +31,16 @@ export function FreelancerCard({ freelancer }: FreelancerCardProps) {
           ))}
         </div>
         <p className="font-body text-sm text-muted-foreground">
-          Top skills include {freelancer.skills.join(', ')}. Ready to tackle your next project with expertise.
+          Keahlian utama meliputi {freelancer.skills.join(', ')}. Siap untuk menangani proyek Anda berikutnya dengan keahlian.
         </p>
       </CardContent>
       <CardFooter className="flex items-center justify-between bg-muted/40 py-4 px-6">
         <div className="text-lg font-bold font-headline">
-          ${freelancer.rate}<span className="text-sm font-normal text-muted-foreground">/hr</span>
+          {formatRupiah(freelancer.rate)}<span className="text-sm font-normal text-muted-foreground">/jam</span>
         </div>
         <Button asChild className="group bg-primary text-primary-foreground hover:bg-primary/90">
           <Link href={`/booking/${freelancer.id}`}>
-            Book Now <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            Pesan Sekarang <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </Button>
       </CardFooter>

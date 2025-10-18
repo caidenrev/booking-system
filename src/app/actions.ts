@@ -8,6 +8,6 @@ export async function getSuggestedTasks(input: SuggestTasksForBookingInput) {
     return { success: true, tasks: result.suggestedTasks };
   } catch (error) {
     console.error('Error suggesting tasks:', error);
-    return { success: false, error: 'Failed to suggest tasks.' };
+    return { success: false, error: 'Gagal menyarankan tugas.' };
   }
 }
